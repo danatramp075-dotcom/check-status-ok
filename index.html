@@ -133,7 +133,7 @@ canvas { position:fixed; inset:0; width:100%; height:100%; z-index:6; pointer-ev
   <section class="result" id="result" aria-labelledby="result-title" hidden>
     <div class="mark" aria-hidden="true"></div>
     <h2 id="result-title" tabindex="-1">Красавчик!</h2>
-    <p class="sub">С меня кофе / респект за стальные нервы</p>
+    <p class="sub">Артемий Лаптев — молодец.</p>
     <button class="share" id="share" type="button">Поделиться результатом</button>
     <p class="share-status" id="share-status" role="status"></p>
     <textarea class="share-copy" aria-label="Текст для отправки" id="share-copy" readonly hidden></textarea>
@@ -325,7 +325,7 @@ function burst(x, y) {
 const shareStatus = document.getElementById("share-status");
 const shareCopy = document.getElementById("share-copy");
 document.getElementById("share").addEventListener("click", async () => {
-  const text = "Не обиделся! С меня кофе / респект за стальные нервы ☕";
+  const text = "Артемий Лаптев — молодец.";
   const url = /^https?:$/.test(location.protocol) ? location.href : "";
   shareStatus.textContent = "";
   shareCopy.hidden = true;
