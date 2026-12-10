@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1115">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Ну что, мир?</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#0f1115;
+  --surface:#171a20;
+  --ink:#f5f6f2;
+  --muted:#aeb2bf;
+  --lime:#d0fd88;
+  --pink:#ff8096;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { min-width:0 }
+body {
+  margin:0; min-height:100vh; min-height:100svh;
+  padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  display:grid; place-items:center; position:relative; isolation:isolate; overflow-x:hidden;
+  color:var(--ink); background:var(--bg); font:16px/1.55 var(--font);
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(ellipse at 72% 14%,#293c25 0,transparent 44%),radial-gradient(ellipse at 16% 84%,#352332 0,transparent 42%);
+}
+body::after {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(circle,#e3f8da24 1px,transparent 1.25px) 0 0 / 23px 23px;
+  mask-image:radial-gradient(ellipse at center,transparent 27%,#000 100%);
+}
+main {
+  position:relative; width:min(100%,670px); min-width:0; overflow:hidden;
+  display:grid; place-items:center; text-align:center; padding:clamp(24px,6vw,60px) clamp(18px,6vw,60px);
+  isolation:isolate; border:1px solid #30343d; border-radius:clamp(24px,5vw,38px);
+  background:linear-gradient(155deg,#22262a88 0,transparent 58%),var(--surface);
+  box-shadow:0 32px 100px #050608a6,inset 0 1px #fafff20c;
+}
+main::before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,#b8ec7620,transparent 47%);
+}
+section { width:100%; min-width:0 }
+.mark {
+  display:grid; place-items:center; width:66px; height:66px; margin:0 auto 22px;
+  position:relative; border:1px solid #b9ee7355; border-radius:22px; transform:rotate(-9deg);
+  background:linear-gradient(145deg,#43602c,#283820); box-shadow:0 10px 36px #b3fa441e,inset 0 1px #edffce34;
+}
+.mark::before,.mark::after { content:""; position:absolute }
+.mark::before {
+  width:5px; height:7px; top:21px; left:21px; border-radius:9px;
+  background:var(--lime); box-shadow:16px 0 var(--lime);
+}
+.mark::after {
+  width:22px; height:12px; top:31px; left:20px;
+  border:2px solid var(--lime); border-top:0; border-radius:0 0 19px 19px;
+}
+h1,h2 { margin:0; font-weight:800; letter-spacing:-.053em; line-height:1.07; text-wrap:balance; overflow-wrap:anywhere }
+h1 { font-size:clamp(26px,6.45vw,49px) }
+h1 span { color:var(--lime) }
+.sub { color:var(--muted); margin:15px 0 23px; font-size:clamp(14px,3.5vw,17px) }
+.buttons { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); align-items:center; gap:11px }
+button { font:inherit; font-weight:750; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button:focus-visible { outline:2px solid #fff; outline-offset:3px }
+.answer,.share {
+  display:inline-grid; place-items:center; min-height:50px; border:1px solid transparent;
+  padding:10px 13px; line-height:1.19; border-radius:13px; overflow-wrap:anywhere;
+  font-size:clamp(13px,3.3vw,15px); transition:background .2s,box-shadow .2s,transform .2s;
+}
+.yes,.surrender,.share {
+  color:#18210e; background:var(--lime); border-color:#edffc69c; box-shadow:0 5px 24px #afee5b1e,inset 0 1px #faffea75;
+}
+.yes:hover,.surrender:hover,.share:hover { background:#e4ffb8; box-shadow:0 7px 25px #afee5b46 }
+.yes { width:100%; transform:scale(var(--growth,1)); position:relative; z-index:1 }
+.escape-slot { display:grid; place-items:stretch; min-height:50px }
+.no {
+  color:#ffdce3; background:#492730; border-color:#a74c64; width:100%;
+  box-shadow:0 5px 18px #fa5c7620;
+}
+.no.floating {
+  position:fixed; z-index:4; width:max-content; max-width:min(270px,calc(100vw - 24px)); pointer-events:auto;
+  box-shadow:0 9px 28px #09060bb3,0 0 20px #eb587b26;
+}
+.surrender { width:100% }
+.result .mark { transform:rotate(7deg); background:linear-gradient(145deg,#536b34,#344723) }
+.result h2 { font-size:clamp(32px,7.4vw,61px); color:var(--lime) }
+.result .sub { color:var(--ink); margin-bottom:23px; text-wrap:balance }
+.share { min-width:min(100%,235px) }
+.share-status { color:var(--muted); font-size:13px; margin:10px 0 0 }
+.share-status:empty { display:none }
+.share-copy { width:100%; margin-top:10px; padding:8px; color:var(--ink); background:var(--bg); border:1px solid #444b42; border-radius:8px; font:inherit }
+canvas { position:fixed; inset:0; width:100%; height:100%; z-index:6; pointer-events:none }
+@media (max-width:520px) {
+  main { max-width:390px }
+  .buttons { grid-template-columns:minmax(0,1fr); gap:9px }
+  .mark { width:58px;height:58px;border-radius:18px;margin-bottom:18px }
+  .mark::before { top:17px;left:17px }
+  .mark::after { top:27px;left:16px }
+  .yes { transform:scale(var(--growth-small,1)) }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  main { padding-block:18px }
+  .mark { display:none }
+  .sub { margin:8px 0 13px }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none !important }
+}
+</style>
+</head>
+<body>
+<main aria-label="Ну что, мир?">
+  <section id="question" aria-labelledby="question-title">
+    <div class="mark" aria-hidden="true"></div>
+    <h1 id="question-title">Признай, что прошлая ссылка была топовой? <span>Ты же не обиделся?</span></h1>
+    <p class="sub">Выбери честный ответ ниже:</p>
+    <div class="buttons">
+      <button class="answer yes" id="yes" type="button">Нет, всё топ, посмеялись!</button>
+      <div class="escape-slot" id="escape-slot">
+        <button class="answer no" id="no" type="button">Да, я обиделся</button>
+      </div>
+    </div>
+  </section>
+  <section class="result" id="result" aria-labelledby="result-title" hidden>
+    <div class="mark" aria-hidden="true"></div>
+    <h2 id="result-title" tabindex="-1">Красавчик!</h2>
+    <p class="sub">С меня кофе / респект за стальные нервы</p>
+    <button class="share" id="share" type="button">Поделиться результатом</button>
+    <p class="share-status" id="share-status" role="status"></p>
+    <textarea class="share-copy" aria-label="Текст для отправки" id="share-copy" readonly hidden></textarea>
+  </section>
+</main>
+<canvas id="confetti" aria-hidden="true" hidden></canvas>
+<script>
+"use strict";
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const slot = document.getElementById("escape-slot");
+const question = document.getElementById("question");
+const result = document.getElementById("result");
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const phrases = [
+  "Не попадёшь!", "Ошибка 404: обида не найдена", "Слишком медленно!",
+  "Попробуй ещё раз", "Кнопка на ремонте", "Ладно, жми зелёную", "Ну почти!"
+];
+let attempts = 0;
+let floating = false;
+let surrendered = false;
+let jumping = false;
+
+function viewport() {
+  const view = window.visualViewport;
+  return view ? { x:view.offsetLeft, y:view.offsetTop, w:view.width, h:view.height }
+    : { x:0, y:0, w:window.innerWidth, h:window.innerHeight };
+}
+
+function intersects(x, y, w, h, box, padding = 0) {
+  return x < box.right + padding && x + w > box.left - padding &&
+    y < box.bottom + padding && y + h > box.top - padding;
+}
+
+function moveAway(pointer, previous) {
+  const view = viewport();
+  const pad = 12;
+  no.style.maxWidth = Math.min(270, Math.max(1, view.w - pad * 2)) + "px";
+  const { width:w, height:h } = no.getBoundingClientRect();
+  const maxX = Math.max(0, view.w - w - pad * 2);
+  const maxY = Math.max(0, view.h - h - pad * 2);
+  const green = yes.getBoundingClientRect();
+  const card = question.getBoundingClientRect();
+  let best;
+  let bestScore = -Infinity;
+  for (let i = 0; i < 80; i++) {
+    const x = view.x + pad + Math.random() * maxX;
+    const y = view.y + pad + Math.random() * maxY;
+    let score = Math.hypot(x - previous.left, y - previous.top) * .4 + Math.random() * 70;
+    if (intersects(x, y, w, h, card)) score -= 125;
+    if (intersects(x, y, w, h, green, 8)) score -= 3000;
+    if (pointer && intersects(x, y, w, h, {
+      left:pointer.clientX, right:pointer.clientX, top:pointer.clientY, bottom:pointer.clientY
+    }, 25)) score -= 5000;
+    if (score > bestScore) {
+      bestScore = score;
+      best = { x, y };
+    }
+  }
+  no.style.left = best.x + "px";
+  no.style.top = best.y + "px";
+}
+
+function dodge(event) {
+  if (surrendered || jumping || result.hidden === false) return;
+  jumping = true;
+  requestAnimationFrame(() => { jumping = false; });
+  const previous = no.getBoundingClientRect();
+  attempts++;
+  yes.style.setProperty("--growth", 1 + attempts * .008);
+  yes.style.setProperty("--growth-small", 1 + attempts * .004);
+  if (attempts === 8) {
+    surrendered = true;
+    floating = false;
+    no.className = "answer surrender";
+    no.textContent = "Всё, сдаюсь, не обиделся!";
+    no.removeAttribute("style");
+    slot.append(no);
+    return;
+  }
+  no.textContent = phrases[attempts - 1];
+  if (!floating) {
+    floating = true;
+    no.classList.add("floating");
+    document.body.append(no);
+  }
+  moveAway(event.detail === 0 && event.type === "click" ? null : event, previous);
+}
+
+no.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse") dodge(event);
+});
+no.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse" && !surrendered) {
+    event.preventDefault();
+    dodge(event);
+  }
+});
+no.addEventListener("click", (event) => {
+  if (surrendered) celebrate(no);
+  else dodge(event);
+});
+
+function clampButton() {
+  if (!floating) return;
+  const view = viewport();
+  no.style.maxWidth = Math.min(270, Math.max(1, view.w - 24)) + "px";
+  const box = no.getBoundingClientRect();
+  no.style.left = Math.max(view.x + 12, Math.min(box.left, view.x + view.w - box.width - 12)) + "px";
+  no.style.top = Math.max(view.y + 12, Math.min(box.top, view.y + view.h - box.height - 12)) + "px";
+}
+window.addEventListener("resize", clampButton);
+window.visualViewport?.addEventListener("resize", clampButton);
+window.visualViewport?.addEventListener("scroll", clampButton);
+yes.addEventListener("click", () => celebrate(yes));
+
+function celebrate(button) {
+  if (!result.hidden) return;
+  const rect = button.getBoundingClientRect();
+  no.hidden = true;
+  question.hidden = true;
+  result.hidden = false;
+  document.getElementById("result-title").focus({ preventScroll:true });
+  burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+}
+
+function burst(x, y) {
+  if (!ctx) return;
+  canvas.hidden = false;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const colors = ["#d0fd88","#ff8096","#fee27b","#9ad9ff","#c6a1ff","#fff8e7"];
+  const reduced = lessMotion.matches;
+  const particles = Array.from({ length:reduced ? 48 : 175 }, (_, i) => {
+    const origin = i % 3 === 0 ? width * .17 : i % 3 === 1 ? width * .83 : x;
+    const angle = -Math.PI * (.15 + .7 * Math.random());
+    const speed = 4 + 12 * Math.random();
+    return {
+      x:origin, y, dx:Math.cos(angle) * speed, dy:Math.sin(angle) * speed,
+      angle:Math.random() * Math.PI, turn:(Math.random() - .5) * .23,
+      size:3 + 6 * Math.random(), color:colors[i % colors.length], dot:i % 5 === 0
+    };
+  });
+  const start = performance.now();
+  const duration = reduced ? 380 : 2400;
+  let previous = start;
+  function paint(now) {
+    const elapsed = now - start;
+    if (elapsed >= duration) {
+      ctx.clearRect(0, 0, width, height);
+      canvas.hidden = true;
+      return;
+    }
+    const delta = Math.min(2, (now - previous) / 16.67);
+    previous = now;
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalAlpha = Math.min(1, (duration - elapsed) / 370);
+    for (const p of particles) {
+      if (!reduced) {
+        p.x += p.dx * delta;
+        p.y += p.dy * delta;
+        p.dx *= Math.pow(.985, delta);
+        p.dy += .18 * delta;
+        p.angle += p.turn * delta;
+      }
+      ctx.save();
+      ctx.translate(reduced ? p.x + p.dx * 13 : p.x, reduced ? p.y + p.dy * 13 : p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      if (p.dot) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * .66);
+      ctx.restore();
+    }
+    requestAnimationFrame(paint);
+  }
+  requestAnimationFrame(paint);
+}
+
+const shareStatus = document.getElementById("share-status");
+const shareCopy = document.getElementById("share-copy");
+document.getElementById("share").addEventListener("click", async () => {
+  const text = "Не обиделся! С меня кофе / респект за стальные нервы ☕";
+  const url = /^https?:$/.test(location.protocol) ? location.href : "";
+  shareStatus.textContent = "";
+  shareCopy.hidden = true;
+  if (navigator.share) {
+    try {
+      const data = { title:"Ну что, мир?", text };
+      if (url) data.url = url;
+      await navigator.share(data);
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  const message = url ? text + "\n" + url : text;
+  try {
+    await navigator.clipboard.writeText(message);
+    shareStatus.textContent = "Результат скопирован.";
+  } catch {
+    shareCopy.value = message;
+    shareCopy.hidden = false;
+    shareCopy.focus();
+    shareCopy.select();
+    shareStatus.textContent = "Скопируй выделенный текст.";
+  }
+});
+</script>
+</body>
+</html>
